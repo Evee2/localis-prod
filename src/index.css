@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-ivory: 245 247 241;
+    --color-paper: 253 253 249;
+    --color-mist: 232 238 226;
+    --color-loop: 106 132 94;
+    --color-stone: 119 133 112;
+    --color-sand: 221 230 214;
+    --color-charcoal: 20 31 25;
+    --color-ink: 8 19 14;
+    --color-muted: 78 92 83;
+    --color-line: 204 216 197;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-ivory font-sans text-charcoal antialiased;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-normal;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-space {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .card-surface {
+    @apply rounded-xl border border-line bg-paper shadow-card;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink shadow-card transition hover:border-loop hover:bg-paper focus:outline-none focus:ring-2 focus:ring-loop focus:ring-offset-2 focus:ring-offset-ivory;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-line bg-paper/70 px-5 py-3 text-sm font-semibold text-charcoal transition hover:border-loop hover:bg-mist focus:outline-none focus:ring-2 focus:ring-loop focus:ring-offset-2 focus:ring-offset-ivory;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-line bg-white/90 px-4 py-3 text-sm font-medium text-charcoal placeholder:text-muted focus:border-loop focus:outline-none focus:ring-2 focus:ring-loop/20;
+  }
+
+  .wordmark-loop {
+    @apply inline-flex h-[0.9em] w-[3.55em] rounded-full border-[0.16em] border-loop align-middle;
+  }
+
+}
