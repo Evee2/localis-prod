@@ -12,10 +12,12 @@ import BusinessForm from './pages/BusinessForm';
 
 function App() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-ivory text-charcoal">
-      <div className="pointer-events-none absolute inset-0 bg-grain bg-[size:18px_18px] opacity-60" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(circle_at_top,_rgb(var(--color-loop)_/_0.28),_transparent_62%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[24rem] bg-[linear-gradient(180deg,_transparent,_rgb(var(--color-mist)_/_0.7))]" />
+    <div className="relative min-h-screen bg-ivory text-charcoal">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 bg-grain bg-[size:18px_18px] opacity-60" />
+        <div className="absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(circle_at_top,_rgb(var(--color-loop)_/_0.28),_transparent_62%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[24rem] bg-[linear-gradient(180deg,_transparent,_rgb(var(--color-mist)_/_0.7))]" />
+      </div>
       <div className="relative">
         <ScrollToTop />
         <Navbar />
