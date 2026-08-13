@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categories } from '../data/businesses';
+import { categories } from '../data/categories';
 import SectionHeader from './SectionHeader';
 
 function CategoryGrid() {

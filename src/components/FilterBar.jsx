@@ -1,6 +1,4 @@
-import { categories, cities } from '../data/businesses';
-
-function FilterBar({ category, city, onCategoryChange, onCityChange }) {
+function FilterBar({ category, city, categories, cities, onCategoryChange, onCityChange }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <div>
@@ -32,6 +30,7 @@ function FilterBar({ category, city, onCategoryChange, onCityChange }) {
           onChange={(event) => onCityChange(event.target.value)}
           className="input-base"
         >
+          <option>All Cities</option>
           {cities.map((item) => (
             <option key={item} value={item}>
               {item}

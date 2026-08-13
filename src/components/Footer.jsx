@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categories } from '../data/businesses';
+import { categories } from '../data/categories';
 import BrandWordmark from './BrandWordmark';
 
 function Footer() {
@@ -23,7 +23,6 @@ function Footer() {
               <Link to="/">Home</Link>
               <Link to="/businesses">Browse Listings</Link>
               <Link to="/admin/login">Admin Login</Link>
-              <Link to="/admin/business/new">Submit a Listing</Link>
             </div>
           </div>
 

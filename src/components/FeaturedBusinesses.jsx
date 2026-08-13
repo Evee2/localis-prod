@@ -61,11 +61,18 @@ function FeaturedBusinesses() {
           <div className="mt-10">
             <EmptyState title="Unable to load featured businesses" description={error} />
           </div>
-        ) : (
+        ) : featuredBusinesses.length ? (
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {featuredBusinesses.map((business) => (
               <BusinessCard key={business.id} business={business} />
             ))}
+          </div>
+        ) : (
+          <div className="mt-10">
+            <EmptyState
+              title="No featured businesses yet"
+              description="Mark a listing as featured from the admin dashboard to spotlight it here."
+            />
           </div>
         )}
       </div>

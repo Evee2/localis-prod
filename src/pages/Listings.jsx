@@ -48,6 +48,20 @@ function Listings() {
     };
   }, []);
 
+  // Filter options are derived from whatever is actually in the directory,
+  // so a category or city never appears "hidden" just because it wasn't on
+  // a hardcoded list from an earlier version of the data.
+  const availableCategories = useMemo(
+    () =>
+      [...new Set(businesses.map((business) => business.category).filter(Boolean))].sort(),
+    [businesses],
+  );
+
+  const availableCities = useMemo(
+    () => [...new Set(businesses.map((business) => business.city).filter(Boolean))].sort(),
+    [businesses],
+  );
+
   const filteredBusinesses = useMemo(
     () => filterBusinesses(businesses, { searchTerm, category, city }),
     [businesses, searchTerm, category, city],
@@ -68,6 +82,8 @@ function Listings() {
             <FilterBar
               category={category}
               city={city}
+              categories={availableCategories}
+              cities={availableCities}
               onCategoryChange={setCategory}
               onCityChange={setCity}
             />

@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom';
 
+const FALLBACK_IMAGE =
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 208"%3E%3Crect width="400" height="208" fill="%23e8eee2"/%3E%3Ctext x="50%25" y="50%25" font-family="sans-serif" font-size="15" fill="%2377857077" text-anchor="middle" dominant-baseline="middle"%3EPhoto coming soon%3C/text%3E%3C/svg%3E';
+
 function BusinessCard({ business }) {
   return (
     <article className="card-surface overflow-hidden transition hover:-translate-y-0.5 hover:border-loop hover:shadow-soft">
       <img
-        src={business.imageUrl}
+        src={business.imageUrl || FALLBACK_IMAGE}
         alt={`${business.name} storefront or representative service`}
-        className="h-52 w-full object-cover"
+        className="h-52 w-full bg-mist object-cover"
+        onError={(event) => {
+          event.currentTarget.onerror = null;
+          event.currentTarget.src = FALLBACK_IMAGE;
+        }}
       />
       <div className="p-5">
         <div className="flex flex-wrap items-center gap-2">

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { categories } from '../data/businesses';
+import { categories } from '../data/categories';
 import { createBusiness, getBusinessById, updateBusiness } from '../services/api';
 import EmptyState from '../components/EmptyState';
 
 const emptyBusiness = {
   name: '',
   category: 'Real Estate',
-  city: 'Peoria',
+  city: '',
   address: '',
   description: '',
   services: '',
@@ -213,7 +213,7 @@ function BusinessForm({ mode }) {
                   id="city"
                   name="city"
                   className="input-base"
-                  placeholder="Peoria"
+                  placeholder="e.g. Peoria, Glendale, Phoenix"
                   defaultValue={business.city}
                 />
               </div>
