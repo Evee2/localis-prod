@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-function Hero() {
+function Hero({ listingCount }) {
   return (
     <section className="section-space">
       <div className="shell">
@@ -36,7 +36,7 @@ function Hero() {
                   <p className="mt-2 text-xl font-semibold text-ink">Peoria, Arizona</p>
                 </div>
                 <div className="rounded-full border border-loop/50 bg-mist px-4 py-2 text-sm font-semibold text-charcoal">
-                  8+ trusted listings
+                  {listingCount !== null ? `${listingCount} trusted listings` : 'Trusted local listings'}
                 </div>
               </div>
 
