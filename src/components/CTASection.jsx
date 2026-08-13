@@ -15,15 +15,15 @@ function CTASection() {
                 Know a great local business?
               </h2>
               <p className="mt-4 max-w-xl text-base font-medium leading-7 text-stone">
-                Help more people discover trusted services in Peoria through
-                Localis.
+                Explore the growing directory of trusted services in Peoria
+                through Localis.
               </p>
             </div>
             <Link
-              to="/admin/business/new"
+              to="/businesses"
               className="inline-flex items-center justify-center rounded-xl border border-loop/50 bg-paper px-6 py-3 text-sm font-semibold text-charcoal transition hover:bg-sand focus:outline-none focus:ring-2 focus:ring-loop focus:ring-offset-2 focus:ring-offset-charcoal"
             >
-              Submit a listing
+              Browse the directory
             </Link>
           </div>
         </div>

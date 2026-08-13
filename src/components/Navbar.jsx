@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import BrandWordmark from './BrandWordmark';
 
 const links = [
@@ -42,11 +42,6 @@ function Navbar() {
             )}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <Link to="/admin/business/new" className="button-primary">
-              Add a Business
-            </Link>
-          </div>
 
           <button
             type="button"
@@ -102,13 +97,6 @@ function Navbar() {
                 </NavLink>
               ),
             )}
-            <Link
-              to="/admin/business/new"
-              className="button-primary"
-              onClick={() => setMenuOpen(false)}
-            >
-              Add a Business
-            </Link>
           </div>
         )}
       </div>
