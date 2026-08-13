@@ -1,22 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { categories } from '../data/businesses';
+import { Link, useNavigate } from 'react-router-dom';
 import { deleteBusiness, getBusinesses } from '../services/api';
+import { logout } from '../utils/auth';
 import EmptyState from '../components/EmptyState';
 
 function Dashboard() {
+  const navigate = useNavigate();
   const [businesses, setBusinesses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const stats = useMemo(
-    () => [
+  const stats = useMemo(() => {
+    const categoryCount = new Set(businesses.map((item) => item.category).filter(Boolean)).size;
+
+    return [
       { label: 'Total Businesses', value: businesses.length },
       { label: 'Featured Listings', value: businesses.filter((item) => item.featured).length },
-      { label: 'Categories', value: categories.length },
-    ],
-    [businesses],
-  );
+      { label: 'Categories', value: categoryCount },
+    ];
+  }, [businesses]);
 
   useEffect(() => {
     let isMounted = true;
@@ -32,7 +34,7 @@ function Dashboard() {
         }
       } catch (loadError) {
         if (isMounted) {
-          setError('Dashboard listings could not be loaded right now.');
+          setError(loadError.message || 'Dashboard listings could not be loaded right now.');
         }
       } finally {
         if (isMounted) {
@@ -49,6 +51,10 @@ function Dashboard() {
   }, []);
 
   async function handleDelete(id) {
+    if (!window.confirm('Delete this business? This cannot be undone.')) {
+      return;
+    }
+
     try {
       setError('');
       const wasDeleted = await deleteBusiness(id);
@@ -59,8 +65,13 @@ function Dashboard() {
         );
       }
     } catch (deleteError) {
-      setError('This business could not be deleted right now.');
+      setError(deleteError.message || 'This business could not be deleted right now.');
     }
+  }
+
+  function handleLogout() {
+    logout();
+    navigate('/admin/login');
   }
 
   return (
@@ -74,12 +85,17 @@ function Dashboard() {
             <h1 className="mt-3 text-4xl text-charcoal sm:text-5xl">Localis listing control</h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
               A clean management surface for reviewing businesses, maintaining
-              featured placements, and preparing the future CRUD flow.
+              featured placements, and running the live CRUD flow.
             </p>
           </div>
-          <Link to="/admin/business/new" className="button-primary">
-            Add New
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/admin/business/new" className="button-primary">
+              Add New
+            </Link>
+            <button type="button" onClick={handleLogout} className="button-secondary">
+              Sign out
+            </button>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -95,7 +111,7 @@ function Dashboard() {
           <div className="flex items-center justify-between border-b border-line px-6 py-5">
             <h2 className="text-2xl text-charcoal">Business Listings</h2>
             <p className="text-sm text-muted">
-              {isLoading ? 'Loading listings' : 'Live API actions for portfolio presentation'}
+              {isLoading ? 'Loading listings' : 'Live API actions'}
             </p>
           </div>
 
@@ -108,6 +124,13 @@ function Dashboard() {
               <EmptyState
                 title="Loading dashboard"
                 description="Fetching the latest business records for admin review."
+              />
+            </div>
+          ) : businesses.length === 0 ? (
+            <div className="p-6">
+              <EmptyState
+                title="No businesses yet"
+                description="Add the first listing to get the directory started."
               />
             </div>
           ) : (

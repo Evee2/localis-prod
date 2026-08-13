@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './utils/ScrollToTop';
+import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import Listings from './pages/Listings';
 import BusinessDetail from './pages/BusinessDetail';
@@ -24,9 +25,30 @@ function App() {
             <Route path="/businesses" element={<Listings />} />
             <Route path="/business/:id" element={<BusinessDetail />} />
             <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin/dashboard" element={<Dashboard />} />
-            <Route path="/admin/business/new" element={<BusinessForm mode="create" />} />
-            <Route path="/admin/business/:id/edit" element={<BusinessForm mode="edit" />} />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/business/new"
+              element={
+                <ProtectedRoute>
+                  <BusinessForm mode="create" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/business/:id/edit"
+              element={
+                <ProtectedRoute>
+                  <BusinessForm mode="edit" />
+                </ProtectedRoute>
+              }
+            />
           </Routes>
         </main>
         <Footer />
