@@ -1,5 +1,6 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';
+import { requireAuth } from '../utils/auth.js';
 
 const TABLE_NAME = process.env.BUSINESSES_TABLE_NAME;
 
@@ -8,7 +9,7 @@ const dynamoClient = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const responseHeaders = {
   'Content-Type': 'application/json',
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type,Authorization',
   'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
 };
 
@@ -42,6 +43,11 @@ const normalizeServices = (services) => {
 export async function handler(event) {
   if (event?.requestContext?.http?.method === 'OPTIONS' || event?.httpMethod === 'OPTIONS') {
     return createResponse(200, { message: 'OK' });
+  }
+
+  const auth = requireAuth(event, responseHeaders);
+  if (!auth.authorized) {
+    return auth.response;
   }
 
   if (!TABLE_NAME) {

@@ -1,5 +1,6 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DeleteCommand, DynamoDBDocumentClient } from '@aws-sdk/lib-dynamodb';
+import { requireAuth } from '../utils/auth.js';
 
 const TABLE_NAME = process.env.BUSINESSES_TABLE_NAME;
 
@@ -26,6 +27,11 @@ const getBusinessId = (event) =>
 export async function handler(event) {
   if (event?.requestContext?.http?.method === 'OPTIONS' || event?.httpMethod === 'OPTIONS') {
     return createResponse(200, { message: 'OK' });
+  }
+
+  const auth = requireAuth(event, responseHeaders);
+  if (!auth.authorized) {
+    return auth.response;
   }
 
   if (!TABLE_NAME) {

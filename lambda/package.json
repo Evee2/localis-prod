@@ -1,0 +1,11 @@
+{
+  "name": "localis-lambda",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "AWS Lambda functions for the Localis Prod business directory API. Not part of the Vite frontend build — deployed separately to Lambda.",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1045.0",
+    "@aws-sdk/lib-dynamodb": "^3.1045.0"
+  }
+}
