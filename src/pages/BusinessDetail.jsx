@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getBusinessById } from '../services/api';
+import { safeExternalUrl } from '../utils/safeUrl';
 import EmptyState from '../components/EmptyState';
 
 function BusinessDetail() {
@@ -105,14 +106,16 @@ function BusinessDetail() {
                 <a href={`tel:${business.phone}`} className="button-primary">
                   Call Now
                 </a>
-                <a
-                  href={business.socialLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="button-secondary"
-                >
-                  Visit Page
-                </a>
+                {safeExternalUrl(business.socialLink) ? (
+                  <a
+                    href={safeExternalUrl(business.socialLink)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="button-secondary"
+                  >
+                    Visit Page
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -136,14 +139,18 @@ function BusinessDetail() {
                 <div>
                   <dt className="text-xs uppercase tracking-[0.2em] text-muted">Social Link</dt>
                   <dd className="mt-2 text-sm leading-6 text-charcoal">
-                    <a
-                      href={business.socialLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-muted"
-                    >
-                      {business.socialLink}
-                    </a>
+                    {safeExternalUrl(business.socialLink) ? (
+                      <a
+                        href={safeExternalUrl(business.socialLink)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-muted"
+                      >
+                        {business.socialLink}
+                      </a>
+                    ) : (
+                      <span className="text-muted">Not provided</span>
+                    )}
                   </dd>
                 </div>
               </dl>
